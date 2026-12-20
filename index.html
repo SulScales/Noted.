@@ -637,6 +637,18 @@
     .popular { background:#a8d7b5; color:#142219; }
     .cta-box { background:linear-gradient(135deg,#1b2920,#171d19 72%); border:1px solid #34453a; }
     .cta-box p,.contact-info { color:#b3bdb5; }
+    .founding-card { display:grid; grid-template-columns:1.1fr .9fr; gap:34px; margin-bottom:56px; padding:36px; border:1px solid #7eae89; border-radius:18px; background:linear-gradient(135deg,#1b2920,#171d19 70%); text-align:left; }
+    .founding-card .popular { position:static; display:inline-block; margin-bottom:14px; }
+    .founding-card .price-description { min-height:0; max-width:460px; font-size:14px; }
+    .founding-side { display:flex; flex-direction:column; justify-content:center; gap:20px; padding-left:34px; border-left:1px solid #303a33; }
+    .founding-side p { color:#a1aaa3; font-size:14px; }
+    .founding-side strong { color:#f1f4ef; }
+    .founding-side .btn { align-self:flex-start; }
+    .onboarding a { text-decoration:underline; text-underline-offset:3px; }
+    .standard-heading { text-align:center; margin-bottom:34px; }
+    .standard-heading h3 { font-size:26px; letter-spacing:-1px; margin-bottom:4px; }
+    .standard-heading p { color:#a1aaa3; font-size:14px; }
+    @media(max-width:800px) { .founding-card { grid-template-columns:1fr; padding:28px; } .founding-side { padding-left:0; padding-top:22px; border-left:0; border-top:1px solid #303a33; } }
     .menu-toggle { display:none; }
     @media(max-width:800px) {
       .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; padding:0 11px; border:1px solid #303a33; border-radius:8px; background:transparent; cursor:pointer; }
@@ -844,9 +856,51 @@
         <h2>Pick your level of growth.</h2>
 
         <p>
-          Month to month. No long contracts. Choose the plan that matches
-          how much ground you're trying to cover.
+          Month to month. No long contracts. We're a new agency, so our
+          first three clients get founding pricing.
         </p>
+      </div>
+
+
+      <!-- FOUNDING OFFER -->
+      <div class="founding-card">
+        <div>
+          <div class="popular">Founding clients · 3 spots</div>
+
+          <h3>Founding client plan</h3>
+
+          <div class="price">
+            $350 <span>/mo</span>
+          </div>
+
+          <p class="price-description">
+            A lower monthly fee and our full attention while we build our
+            track record together.
+          </p>
+
+          <ul class="features">
+            <li>Ad management — Google or Facebook</li>
+            <li>One landing page for your service</li>
+            <li>Call and form tracking</li>
+            <li>Reports on leads and cost per lead</li>
+          </ul>
+        </div>
+
+        <div class="founding-side">
+          <p>
+            <strong>No onboarding fee.</strong> Month to month, so you can
+            stop anytime. Your ad budget is paid straight to Google or Meta
+            from your own account.
+          </p>
+
+          <a href="#contact" class="btn btn-primary">Claim a founding spot</a>
+        </div>
+      </div>
+
+
+      <div class="standard-heading">
+        <h3>Standard pricing</h3>
+        <p>Our regular plans once the founding spots are filled.</p>
       </div>
 
 
@@ -877,7 +931,7 @@
         <!-- GROWTH -->
         <div class="price-card featured">
 
-          <div class="popular">Most chosen</div>
+          <div class="popular">Recommended</div>
 
           <h3>Growth</h3>
 
@@ -924,8 +978,9 @@
       </div>
 
       <p class="onboarding">
-        One-time onboarding: <strong>$500</strong> — covers audit,
-        schema setup, and directory cleanup.
+        Standard plans: one-time onboarding of <strong>$500</strong> — covers audit,
+        schema setup, and directory cleanup. Founding clients pay no
+        onboarding fee. See <a href="pricing.html">full pricing</a>.
       </p>
 
     </div>
