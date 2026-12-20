@@ -637,7 +637,19 @@
     .popular { background:#a8d7b5; color:#142219; }
     .cta-box { background:linear-gradient(135deg,#1b2920,#171d19 72%); border:1px solid #34453a; }
     .cta-box p,.contact-info { color:#b3bdb5; }
-    @media(max-width:800px) { .nav-links { display:flex; position:absolute; top:76px; left:0; right:0; padding:12px 20px; flex-direction:column; gap:0; background:#131815; border-bottom:1px solid #303a33; } .nav-links a { padding:10px; } }
+    .menu-toggle { display:none; }
+    @media(max-width:800px) {
+      .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; padding:0 11px; border:1px solid #303a33; border-radius:8px; background:transparent; cursor:pointer; }
+      .menu-toggle span { display:block; height:2px; background:#f1f4ef; border-radius:2px; transition:transform .2s, opacity .2s; }
+      .menu-open .menu-toggle span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+      .menu-open .menu-toggle span:nth-child(2) { opacity:0; }
+      .menu-open .menu-toggle span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+      .nav-links { display:none; position:absolute; top:76px; left:0; right:0; padding:12px 20px 18px; flex-direction:column; align-items:stretch; gap:0; background:#131815; border-bottom:1px solid #303a33; }
+      .menu-open .nav-links { display:flex; }
+      .nav-links a, .nav-dropdown summary { padding:12px 10px; }
+      .dropdown-menu { position:static; box-shadow:none; border:0; padding:0 0 0 14px; background:transparent; }
+      .nav-links .nav-cta { margin-top:8px; text-align:center; }
+    }
   </style>
 </head>
 
@@ -648,7 +660,11 @@
     <div class="container nav-inner">
       <a href="#top" class="logo">Noted<span>.</span></a>
 
-      <div class="nav-links">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
         <a href="#services">Services</a>
         <a href="pricing.html">Pricing</a>
         <details class="nav-dropdown">
@@ -969,6 +985,18 @@
 
 
   <script>
+    // Phone menu: open and close with the menu button, close after picking a link
+    const nav = document.querySelector("nav");
+    const menuToggle = document.querySelector(".menu-toggle");
+    function setMenu(open) {
+      nav.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", open);
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
+    document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
     // Smooth navigation for browsers that don't fully support CSS scrolling
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener("click", function(e) {
