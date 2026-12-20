@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101411">
-  <meta name="description" content="Request a free website visibility check from NotedGeo.">
+  <meta name="description" content="Request a free visibility check from NotedGeo: how your business shows up in Google search, Maps and AI recommendations, and where ads could help.">
   <title>Free Visibility Check — NotedGeo</title>
   <style>
     :root{color-scheme:dark;--bg:#101411;--panel:#171d19;--text:#f1f4ef;--muted:#a1aaa3;--line:#303a33;--green:#a8d7b5;--green-ink:#142219}
@@ -14,47 +14,73 @@
     footer{padding:22px 0;border-top:1px solid var(--line);color:#849087;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     @media(max-width:520px){main{padding:38px 0}.container{width:min(calc(100% - 30px),1080px)}.footer-inner{flex-direction:column;text-align:center}}
   .nav{display:flex;justify-content:space-between;align-items:center}.navlinks{display:flex;align-items:center;gap:25px;color:#c2c9c3;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--green)}.nav-dropdown{position:relative}.nav-dropdown summary{cursor:pointer;list-style:none}.nav-dropdown summary::-webkit-details-marker{display:none}.nav-dropdown summary:after{content:"⌄";margin-left:7px;color:var(--green)}.dropdown-menu{position:absolute;top:calc(100% + 16px);left:-14px;z-index:20;min-width:150px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#171d19;box-shadow:0 12px 32px rgba(0,0,0,.25)}.dropdown-menu a{display:block;padding:9px 10px;border-radius:5px;white-space:nowrap}.dropdown-menu a:hover{background:#223027}@media(max-width:520px){.navlinks{gap:13px;font-size:12px}}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-bottom:20px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field label small{color:#8f9a92;font-weight:500}.field input,.field select,.field textarea{width:100%;min-height:50px;border:1px solid #46534a;border-radius:8px;background:#101411;color:var(--text);padding:12px 14px;font:inherit}.field textarea{min-height:96px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#737e76}.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.submit:disabled{opacity:.6;cursor:wait;transform:none}.privacy a{color:#b9c4bb;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:560px){.fields{grid-template-columns:1fr}}
   @media(max-width:520px){.nav{gap:14px}.brand{font-size:21px;letter-spacing:-1.2px}.navlinks{gap:11px}}@media(max-width:360px){.brand{font-size:19px}.nav{gap:10px}.navlinks{gap:8px;font-size:11px}}
   </style>
+<script src="track.js"></script>
 </head>
 <body>
   <header><div class="container nav"><a class="brand" href="index.html#top" aria-label="NotedGeo home">NotedGeo<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="index.html#services">Services</a><a href="pricing.html">Pricing</a><details class="nav-dropdown"><summary>About</summary><div class="dropdown-menu"><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="about-us.html">About Us</a></div></details><a href="index.html#contact">Contact</a></nav></div></header>
   <main><div class="container"><section class="card" aria-labelledby="title">
     <div class="eyebrow"><span class="dot"></span>Complimentary website review</div>
     <h1 id="title">Where does your business <span>show up?</span></h1>
-    <p class="intro">Enter your website address to request a visibility check across search and AI recommendations. We’ll review it and follow up with what we find.</p>
+    <p class="intro">Tell us a bit about your business. We’ll review how it shows up in Google search, Maps and AI recommendations, then follow up with what we find and where ads could help. It’s free, and there’s no obligation.</p>
     <form id="visibility-form" novalidate>
-      <label class="domain-label" for="domain">Your website domain</label>
-      <input class="domain-input" id="domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required aria-describedby="domain-hint status">
-      <p class="hint" id="domain-hint">For example: yourbusiness.com</p>
-      <button class="submit" type="submit">Run my free visibility check</button>
+      <div class="fields">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
+        <div class="field"><label for="trade">Type of business</label><select id="trade" name="trade"><option>Landscaping or lawn care</option><option>HVAC</option><option>Plumbing</option><option>Roofing</option><option>Electrical</option><option>Painting</option><option>Pressure washing</option><option>Hardscaping</option><option>Auto detailing</option><option>Other local business</option></select></div>
+        <div class="field"><label for="website">Website <small>(optional)</small></label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="571-555-0123"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com"></div>
+        <div class="field full"><label for="jobs">Which jobs do you want more of? <small>(optional)</small></label><textarea id="jobs" name="jobs" placeholder="For example: spring cleanups and patio installs in Ashburn"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="company_url">Leave this empty</label><input id="company_url" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <button class="submit" type="submit">Request my free visibility check</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
-    <p class="privacy"><strong>What happens next:</strong> your email app will open with your domain in a request to NotedGeo. Sending it lets us begin your manual review.</p>
+    <p class="privacy"><strong>What happens next:</strong> we’ll reply within one business day by phone or email. We only use your details to respond to your request. See our <a href="privacy.html">privacy policy</a>.</p>
     <a class="back" href="index.html#contact">← Back to NotedGeo</a>
   </section></div></main>
-  <footer><div class="container footer-inner"><span>© 2026 NotedGeo. All rights reserved.</span><span>Local ads &amp; AI search visibility.</span></div></footer>
+  <footer><div class="container footer-inner"><span>© 2026 NotedGeo. All rights reserved.</span><a href="privacy.html">Privacy</a></div></footer>
   <script>
+    // Where form requests are sent. Paste your Formspree form URL between the quotes,
+    // for example 'https://formspree.io/f/abcdwxyz'. While it's empty, the form opens
+    // the visitor's email app instead, like before.
+    const FORM_ENDPOINT = '';
+    const FALLBACK_EMAIL = 'syedsulaiman928@gmail.com';
+
     const form = document.querySelector('#visibility-form');
-    const field = document.querySelector('#domain');
     const status = document.querySelector('#status');
-    form.addEventListener('submit', event => {
+    const button = form.querySelector('.submit');
+    const val = id => document.getElementById(id).value.trim();
+    const say = (text, ok) => { status.style.color = ok ? '#a8d7b5' : '#f0a6a6'; status.textContent = text; };
+
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      const raw = field.value.trim();
-      const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-      let parsed;
-      try { parsed = new URL(candidate); } catch { parsed = null; }
-      const domain = parsed?.hostname || '';
-      if (!domain || !domain.includes('.') || domain.startsWith('.') || domain.endsWith('.') || !/^[a-z0-9.-]+$/i.test(domain)) {
-        status.textContent = 'Enter a valid domain, such as yourbusiness.com.';
-        field.focus();
+      if (!val('name') || !val('business')) { say('Add your name and business name so we know who we’re talking to.'); return; }
+      if (!val('phone') && !val('email')) { say('Add a phone number or an email so we can reply.'); return; }
+      if (val('email') && !document.getElementById('email').checkValidity()) { say('That email address doesn’t look right.'); return; }
+
+      if (!FORM_ENDPOINT) {
+        const body = ['name','business','trade','website','phone','email','jobs']
+          .map(id => `${document.querySelector(`label[for="${id}"]`).firstChild.textContent.trim()}: ${val(id) || '-'}`).join('\n');
+        say('Opening your email app with the request ready to send…', true);
+        window.location.href = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent('Free visibility check: ' + val('business'))}&body=${encodeURIComponent(body)}`;
         return;
       }
-      const subject = encodeURIComponent(`Free visibility check — ${domain}`);
-      const body = encodeURIComponent(`Hi NotedGeo,\n\nPlease run a free visibility check for my business website: ${domain}\n\nThanks!`);
-      status.style.color = '#a8d7b5';
-      status.textContent = `Opening an email request for ${domain}…`;
-      window.location.href = `mailto:syedsulaiman928@gmail.com?subject=${subject}&body=${body}`;
+
+      button.disabled = true; say('Sending…', true);
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        sessionStorage.setItem('notedgeo-lead', '1');
+        window.location.href = 'thanks.html';
+      } catch {
+        button.disabled = false;
+        say(`Sorry, that didn’t send. Please call 571-926-1657 or email ${FALLBACK_EMAIL}.`);
+      }
     });
   </script>
 </body>
